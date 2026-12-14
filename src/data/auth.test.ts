@@ -1,0 +1,68 @@
+import { createAccount, currentUser, logIn, logOut } from './auth.ts';
+
+beforeEach(() => {
+  localStorage.clear();
+});
+
+describe('createAccount', () => {
+  it('stores the account and signs the user in', async () => {
+    expect(await createAccount('Ben@Example.com', 'password1')).toEqual({ ok: true });
+    expect(currentUser()).toBe('ben@example.com');
+  });
+
+  it('never stores the password itself', async () => {
+    await createAccount('ben@example.com', 'password1');
+    expect(JSON.stringify({ ...localStorage })).not.toContain('password1');
+  });
+
+  it('refuses an email that already has an account, in any letter case', async () => {
+    await createAccount('ben@example.com', 'password1');
+    expect(await createAccount('BEN@example.com ', 'password2')).toEqual({
+      ok: false,
+      error: 'Account already exists',
+    });
+  });
+});
+
+describe('logIn', () => {
+  beforeEach(async () => {
+    await createAccount('ben@example.com', 'password1');
+    logOut();
+  });
+
+  it('signs in with the right password', async () => {
+    expect(await logIn(' ben@example.com', 'password1')).toEqual({ ok: true });
+    expect(currentUser()).toBe('ben@example.com');
+  });
+
+  it('refuses a wrong password', async () => {
+    expect(await logIn('ben@example.com', 'password2')).toEqual({
+      ok: false,
+      error: 'Please check again',
+    });
+    expect(currentUser()).toBeNull();
+  });
+
+  it('gives an unknown email the same answer as a wrong password', async () => {
+    expect(await logIn('ann@example.com', 'password1')).toEqual({
+      ok: false,
+      error: 'Please check again',
+    });
+  });
+});
+
+describe('logOut', () => {
+  it('ends the session', async () => {
+    await createAccount('ben@example.com', 'password1');
+    logOut();
+    expect(currentUser()).toBeNull();
+  });
+});
+
+describe('stored data that is not ours', () => {
+  it('treats unreadable accounts as none', async () => {
+    localStorage.setItem('devlinks:accounts', '{not json');
+    expect(await logIn('ben@example.com', 'password1')).toMatchObject({ ok: false });
+    expect(await createAccount('ben@example.com', 'password1')).toEqual({ ok: true });
+  });
+});
