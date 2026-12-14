@@ -1,0 +1,70 @@
+@use '../styles/tokens';
+
+.links-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); // shrink with the window, whatever the content
+  grid-template-rows: auto 1fr;
+  gap: var(--space-300);
+
+  @include tokens.desktop-tall {
+    min-height: 0;
+  }
+}
+
+.links-page__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); // shrink with the window, whatever the content
+  gap: var(--space-300);
+  align-content: start;
+
+  @include tokens.desktop-tall {
+    overflow-y: auto;
+    min-height: 0;
+    overscroll-behavior: contain;
+  }
+}
+
+// Figma: grey 50 panel, illustration then the title and text, centred
+.links-page__empty {
+  display: grid;
+  gap: var(--space-300);
+  place-content: center;
+  justify-items: center;
+  padding: 2.875rem 1.25rem;
+  border-radius: var(--radius-card);
+  text-align: center;
+  background-color: var(--color-grey-50);
+
+  @include tokens.tablet {
+    padding: 4.2188rem 1.5rem;
+  }
+}
+
+.links-page__illustration {
+  width: 7.8125rem;
+  height: auto;
+  margin-bottom: var(--space-200);
+
+  @include tokens.tablet {
+    width: 15.625rem;
+  }
+}
+
+.links-page__empty-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--color-heading);
+
+  @include tokens.tablet {
+    font-size: 2rem;
+  }
+}
+
+.links-page__empty p {
+  max-width: 30.5rem;
+}
+
+.links-page__status {
+  @include tokens.visually-hidden;
+}
