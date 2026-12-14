@@ -1,22 +1,37 @@
-# Frontend Mentor - Link-sharing app
+# Frontend Mentor - Link-sharing app solution
 
-![Design preview for the Link-sharing app coding challenge](./preview.jpg)
+This is a solution to the [Link-sharing app challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/linksharing-app-Fbt7yweGsT). Frontend Mentor challenges help you improve your coding skills by building realistic projects.
 
-## Welcome! 👋
+## Table of contents
 
-Thanks for purchasing this premium Frontend Mentor coding challenge.
+- [Overview](#overview)
+  - [The challenge](#the-challenge)
+  - [Screenshot](#screenshot)
+  - [Links](#links)
+- [My process](#my-process)
+  - [Built with](#built-with)
+  - [Running it locally](#running-it-locally)
+  - [How the code is organised](#how-the-code-is-organised)
+  - [How it is tested](#how-it-is-tested)
+  - [Where I changed the design](#where-i-changed-the-design)
+  - [What I added](#what-i-added)
+  - [Decisions the brief left open](#decisions-the-brief-left-open)
+  - [What tripped me up](#what-tripped-me-up)
+  - [What I learned](#what-i-learned)
+  - [Checks](#checks)
+  - [Continued development](#continued-development)
+  - [AI Collaboration](#ai-collaboration)
+- [Author](#author)
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects. These premium challenges are perfect portfolio pieces, so please feel free to use what you create in your portfolio to show others.
+## Overview
 
-**To do this challenge, you need a strong understanding of HTML, CSS, and JavaScript.**
+devlinks: sign up, add links to your developer profiles, reorder them by drag and drop, add your name, email and picture, then preview the page and copy its link. It is the last project of Frontend Mentor's front-end testing path, so it is built test-first with unit, integration and end-to-end tests.
 
-## The challenge
+It is front-end only. Accounts and data live in the browser's `localStorage` (see [Decisions the brief left open](#decisions-the-brief-left-open)).
 
-Your challenge is to build out this link-sharing app and get it looking as close to the design as possible.
+### The challenge
 
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
-
-Your users should be able to:
+Users should be able to:
 
 - Create, read, update, delete links and see previews in the mobile mockup
 - Receive validations if the links form is submitted without a URL or with the wrong URL pattern for the platform
@@ -26,101 +41,149 @@ Your users should be able to:
 - Preview their devlinks profile and copy the link to their clipboard
 - View the optimal layout for the interface depending on their device's screen size
 - See hover and focus states for all interactive elements on the page
-- **Bonus**: Save details to a database (build the project as a full-stack app)
-- **Bonus**: Create an account and log in (add user authentication to the full-stack app)
+- **Bonus**: Create an account and log in (here with mock accounts in the browser, not a real backend)
 
-### Want some support on the challenge?
+### Screenshot
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+![The links editor at 1440px: the form on the right with GitHub as link #1 and a saved state, and the phone mockup on the left with the profile picture, Ben Wright, his email and the GitHub, YouTube and LinkedIn buttons](./screenshots/desktop.jpg)
 
-### Expected behaviour
+<img src="./screenshots/mobile.jpg" alt="The preview page on a 375px phone: the profile picture, Ben Wright, his email and the GitHub, YouTube and LinkedIn link buttons under Back to Editor and Share Link" width="375">
 
-- Links
-  - Clicking "Add new link" will add a new repeater where the user can select the platform to add a link for and add the URL.
-  - Adding a new link should immediately show the platform's link inn the mobile mockup illustration even before the form is saved.
-  - When the user clicks "Save", the form should validate for the presence of a URL and ensure the URL pattern is correct for the platform (e.g. "https://www.frontendmentor.io/profile/:username" for the Frontend Mentor link).
-  - The user should be able to drag and drop by clicking and holding the two-line hamburger icon in the top left of each link repeater.
-  - The mobile mockup illustration isn't shown on tablet and mobile layouts. The user would need to click through to the preview page to see their profile. Feel free to play around with this UX if you want to include the mobile mockup illustration for mobile and tablet.
-- Profile Details
-  - First name and last name are the only required fields. If no profile picture or email address are present, remove the necessary parts of the mobile mockup or use the person's initials inside the circle where the profile picture would be.
-  - You can use Web APIs like FileReader to handle the image upload. You can do this completely client-side if you're just building the front-end. If you're building full-stack, this is a nice opportunity to integrate with a media hosting service like Cloudinary and practice using their API. Remember to keep your API credentials secret if you choose this route!
-- Preview
-  - Clicking "Share Link" should copy the current URL to the user's clipboard and show the relevant toast message shown in the design.
-  - If you're building the project as a full-stack app, ensure only the current user can only see the header with the "Back to Editor" and "Share Link" call-to-actions if they are the same user as the one in the profile. If they're not, the header should disappear and they shouldn't be able to access the admin area.
+### Links
 
-## Where to find everything
+- Solution URL: [My solution on Frontend Mentor](https://www.frontendmentor.io/challenges/linksharing-app-Fbt7yweGsT)
+- Repository URL: [github.com/Avi-E-Koenig/link-sharing-app](https://github.com/Avi-E-Koenig/link-sharing-app)
+- Live Site URL: [link-sharing-app-lac.vercel.app](https://link-sharing-app-lac.vercel.app/)
 
-Your task is to build out the project to the design file provided. You can download the Figma design file on the platform. **Please be sure not to share it with anyone else.** The design download comes with a `README.md` file as well to help you get set up.
+## My process
 
-All the required assets for this project are in the `/assets` folder. The images are already exported for the correct screen size and optimized. Some are reusable at multiple screen sizes. So if you don't see an image in a specific folder, it will typically be in another folder for that page.
+### Built with
 
-We also include variable and static font files for the required fonts for this project. You can choose to either link to Google Fonts or use the local font files to host the fonts yourself. Note that we've removed the static font files for the font weights that aren't needed for this project.
+- React 19 and TypeScript (strict), built with Vite
+- React Router for the pages, and route guards for signed-in and signed-out users
+- [dnd-kit](https://dndkit.com/) for reordering with mouse, touch and keyboard
+- Vitest, Testing Library, user-event and jsdom for unit and integration tests
+- Playwright for end-to-end tests in Chromium, Firefox and WebKit
+- Sass (SCSS): one stylesheet per component, BEM class names, design tokens as custom properties, Sass mixins for breakpoints
+- A container query, so the profile form follows the editor card's width rather than the window's
+- oxlint, Stylelint and Prettier
+- Deployed on Vercel
 
-The design system in the design file will give you more information about the various colors, fonts, and styles used in this project. Our fonts always come from [Google Fonts](https://fonts.google.com/).
+### Running it locally
 
-## Using AI coding assistants
+```bash
+npm ci
+npm run dev             # Vite dev server
+npm run test:component  # Vitest: unit and integration tests
+npx playwright install  # once, for the end-to-end tests
+npm run test:e2e        # Playwright, starts the dev server itself
+npm test                # both
+npm run build           # tsc -b, then vite build into dist/
+```
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+### How the code is organised
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+```text
+src/
+├─ domain/      platforms (icons, colours, URL rules) and validation: pure functions
+├─ data/        localStorage: a guarded JSON helper, mock accounts, each user's data, the picture
+├─ components/  shared UI: TextField, Toast, PlatformLink, Button styles, two hooks
+├─ auth/        the auth context, Login and Create account
+├─ editor/      the editor: drafts (context + reducer), header, phone mockup, Links and Profile pages
+├─ preview/     the preview page
+└─ App.tsx      the routes and their guards
+```
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+**Drafts and saves.** `EditorProvider` sits above the routes, so the drafts survive a visit to the preview. The links are a reducer (add, remove, change, move, reset). Each tab's Save stores only its own part, so an unfinished profile doesn't block saving the links. Save is off while the draft matches what's stored.
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+**The platform select** is a WAI-ARIA [select-only combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-select-only/), as a native `<select>` can't show an icon in each option. The list is `position: fixed` from the field's box, so the scrolling links list can't clip it, and it opens upward when there's no room below.
 
-## Building your project
+**Styles.** Each component has its own SCSS file next to it, named with BEM. Colours, spacing and type presets are custom properties in `styles/_tokens.scss`; breakpoints are Sass mixins, because they are build-time constants. Stylelint uses `stylelint-config-standard-scss` with `selector-class-pattern` turned off for BEM names.
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+### How it is tested
 
-1. Separate the `starter-code` from the rest of this project and rename it to something meaningful for you. Initialize the codebase as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/). **⚠️ IMPORTANT ⚠️: There are already a couple of `.gitignore` files in this project. Please do not remove them or change the content of the files. If you create a brand new project, please use the `.gitignore` files provided in your new codebase. This is to avoid the accidental upload of the Figma design file to GitHub. With these premium challenges, please be sure not to share the Figma design file in your GitHub repo. Thanks!**
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+There are 152 Vitest tests and 10 Playwright user stories, each run in three browsers. I wrote the tests for each part before its code and watched them fail first. Before the first push I regrouped the commits so that each one holds one module, so the app-level integration tests come together after the pages they cover.
 
-## Deploying your project
+| Kind                  | Count   | What they cover                                                                         |
+| --------------------- | ------- | --------------------------------------------------------------------------------------- |
+| Unit tests, logic     | 80      | URL rules per platform, validation, storage, accounts, user data, the picture, reducer  |
+| Unit tests, component | 23      | The combobox (keys, type-ahead), the toast's timer, the editor context's saves          |
+| Integration tests     | 49      | The whole app at a URL: auth and guards, the header, links, mockup, profile and preview |
+| End-to-end tests      | 10 (×3) | User stories in Chromium, Firefox and WebKit, including drag and drop and a phone       |
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+**The end-to-end tests read as user stories**, such as "I want to drag a link to the top, so that my main profile comes first". Keyboard reordering is paced on the screen reader announcements, so the test also checks what is said.
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+**The tests are tested too.** I broke the code on purpose in 39 places, such as a URL check that accepts any platform, a missing focus move, or a disabled Move button that still moves, and at least one test failed each time.
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
+### Where I changed the design
 
-## Create a custom `README.md`
+Some of the design's colours are too faint for WCAG 2.2 AA, so I changed these and kept the rest:
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+| What                                                     | Design                              | Changed to                                 |
+| -------------------------------------------------------- | ----------------------------------- | ------------------------------------------ |
+| Error text                                               | `#ff3939`, 3.6:1                    | `#e01515`, 4.9:1 (4.7:1 on the grey cards) |
+| Field borders                                            | `#d9d9d9`, 1.4:1                    | `#8f8f8f`, 3.2:1 (3.1:1 on the grey cards) |
+| Placeholders                                             | `#333` at 50%, 2.8:1                | `#737373`, 4.7:1                           |
+| Primary button hover                                     | `#beadff`, white text 2.0:1         | `#7958ff`, 4.5:1                           |
+| Twitter, YouTube, Twitch, GitLab, Stack Overflow buttons | white text 2.3–4.0:1                | darker shades of each, 4.5:1 or more       |
+| Veil behind "Change Image"                               | 50% black, 3.95:1 on a white photo  | 60%, 5.7:1 on any photo                    |
+| "Create account" / "Login" links                         | purple only, 1.2:1 beside grey text | underlined too (WCAG 1.4.1)                |
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+The design's mobile frames put a field's error under the field; from tablet up it sits inside, on the right. I followed both.
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+### What I added
 
-## Submitting your solution
+These are not in the design:
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
+- **Log out**, a text link beside Preview on desktop and an icon on smaller screens. With accounts in the browser, a reviewer needs a way to switch.
+- **Move up / Move down buttons** on each link card, hidden until they get keyboard focus. A screen reader in browse mode keeps the arrow keys, so the keyboard drag alone didn't work with Orca.
+- **A tint on the active option** in the platform list, so keyboard users can see where they are.
+- **Messages for failures**: a save the browser refuses (storage full, usually because of a big picture), a copy the browser refuses, and an empty preview page that points back to the editor.
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+### Decisions the brief left open
 
-**⚠️ IMPORTANT ⚠️: With these premium challenges, please be sure not to upload the Figma design file to GitHub when you're submitting to the platform and sharing it around. If you've created a brand new project, the easiest way to do that is to copy across the `.gitignore` provided in this starter project.**
+- **Accounts are mocks.** Passwords are stored as salted SHA-256 hashes in `localStorage`, but this is not real security: anyone with the browser can read the data. The bonus asks for a full-stack app; this one is front-end only.
+- **Share Link copies the `/preview` URL.** With no backend, it opens your page only in the same browser. A real share link needs a server.
+- **Save is off until something changes**, and an emptied list can still be saved. Each tab saves its own part.
+- **The preview shows what's saved**, not the drafts, so it matches what a visitor would see.
+- **The picture is stored at 256px.** The brief allows up to 1024×1024, but the app never shows it larger than 104px and `localStorage` holds about 5 MB.
+- **A link URL must match its platform**: http(s), the platform's own host (with or without `www.`) and a profile path. `github.com.evil.io` is refused.
 
-## Sharing your solution
+### What tripped me up
 
-There are multiple places you can share your solution:
+**Two screen reader bugs that every test passed.** A scripted Orca run found that a route change said nothing at all, and that keyboard reordering didn't work. dnd-kit announces through `role="status"`, which Orca 50 ignores, and Orca's browse mode keeps the arrow keys. The page heading now gets focus after each navigation, the drag messages go to the page's own `aria-live` region, the handle is `role="application"`, and the Move buttons cover browse mode.
 
-1. Share your solution page in the **#finished-projects** channel of our [community](https://www.frontendmentor.io/community). 
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+**dnd-kit said "moved to position 1" instead of "Picked up".** Right after pick-up it reports a drag-over for the card's own spot. A move is now announced only when the spot changes. The end-to-end test caught it, because it waits for each announcement.
 
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback. 
+**The profile form overflowed a 1024px window.** The 560px mockup column left the card about 390px, too narrow for the 240px label column. The columns now keep the design's 560:808 ratio, and the label column follows the card's own width through a container query.
 
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
+### What I learned
 
-## Got feedback for us?
+**A screen reader is a test tool, not only an audit.** axe, jsdom and Playwright all passed where Orca failed. Each fix got a test where it could (focus after navigation, the announcement region) so it stays fixed.
 
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
+**Fixed positioning beats portals for a list inside a scroller.** The combobox list is measured from the field and repositioned on scroll and resize, with no portal and no z-index fight with the card.
 
-**Have fun building!** 🚀
+### Checks
+
+- Comparison with the Figma frames for every screen and state at 375px, 768px and 1440px.
+- Everything with the keyboard alone, in Chromium, Firefox and WebKit (also end-to-end tests).
+- Widths from 320px to 1440px with a browser font of 12px and 16px, and 640px to 1440px at 32px: no overflow.
+- axe-core (WCAG 2.2 A/AA): no violations in 15 states at 375px and 1440px, on the live site too.
+- A scripted run with the Orca screen reader through sign-up, links, reordering, profile and preview: 68 checks, three runs.
+
+### Continued development
+
+- A real backend: accounts, a public share URL, and the picture stored as a file.
+- Undo for a removed link.
+
+### AI Collaboration
+
+I used [Claude Code](https://claude.com/claude-code) as a pair programmer:
+
+- I chose the stack, mock accounts in the browser, dnd-kit, Log out, the Move buttons, keeping Share Link as the `/preview` URL, and bringing the colours up to AA. Claude wrote the tests, then the code and styles, and drafted this README.
+- Scripted checks compared the screens with the Figma frames, broke the code to test the tests, and ran the font-size, axe-core and screen reader passes.
+
+## Author
+
+- Frontend Mentor - [@Avi-E-Koenig](https://www.frontendmentor.io/profile/Avi-E-Koenig)
+- GitHub - [@Avi-E-Koenig](https://github.com/Avi-E-Koenig)
