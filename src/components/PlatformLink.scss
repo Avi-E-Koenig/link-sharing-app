@@ -1,0 +1,76 @@
+@use '../styles/tokens';
+
+// Figma: mockup links 44 tall, 12px text; preview links 56 tall, 16px text
+.platform-link {
+  display: flex;
+  gap: var(--space-100);
+  align-items: center;
+  border-radius: var(--radius-control);
+  color: var(--color-white);
+  text-decoration: none;
+  background-color: var(--platform-color);
+}
+
+.platform-link--small {
+  padding: 0.8125rem var(--space-200);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.platform-link--large {
+  padding: var(--space-200);
+  line-height: 1.5;
+
+  .platform-link__icon {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}
+
+// White button (Frontend Mentor): dark text and a border
+.platform-link--light {
+  color: var(--color-grey-900);
+  box-shadow: inset 0 0 0 1px var(--color-grey-200);
+}
+
+a.platform-link {
+  transition: filter 0.2s;
+
+  &:hover {
+    filter: brightness(1.15);
+  }
+
+  &:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: 3px;
+  }
+}
+
+// The icon files have fixed colours: masks paint them in the text colour
+.platform-link__icon,
+.platform-link__arrow {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  background-color: currentcolor;
+  mask: center / contain no-repeat;
+}
+
+.platform-link__icon {
+  mask-image: var(--platform-icon);
+}
+
+.platform-link__arrow {
+  margin-left: auto;
+  mask-image: url('/images/icon-arrow-right.svg');
+}
+
+.platform-link__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.platform-link__new-tab {
+  @include tokens.visually-hidden;
+}
