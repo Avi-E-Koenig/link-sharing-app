@@ -1,0 +1,81 @@
+@use '../styles/tokens';
+
+.auth {
+  display: grid;
+  gap: var(--space-600);
+  align-content: start;
+  min-height: 100vh;
+  padding: 2rem;
+
+  // Mobile: no card, everything on white
+  background-color: var(--color-white);
+
+  @include tokens.tablet {
+    place-content: center;
+    justify-items: center;
+    background-color: var(--color-grey-50);
+  }
+}
+
+.auth__logo img {
+  width: auto;
+  height: 2.5rem;
+
+  @include tokens.tablet {
+    margin-inline: auto;
+  }
+}
+
+.auth__card {
+  display: grid;
+  gap: var(--space-500);
+
+  @include tokens.tablet {
+    width: 29.75rem;
+    max-width: 100%;
+    padding: var(--space-500);
+    border-radius: var(--radius-card);
+    background-color: var(--color-white);
+  }
+}
+
+.auth__intro {
+  display: grid;
+  gap: var(--space-100);
+}
+
+.auth__title {
+  @include tokens.heading-m;
+
+  color: var(--color-heading);
+
+  @media (width < tokens.$tablet) {
+    font-size: 1.5rem;
+  }
+}
+
+.auth__form {
+  display: grid;
+  gap: var(--space-300);
+}
+
+.auth__switch {
+  text-align: center;
+
+  // Underlined, unlike the design: purple next to grey text is only 1.2:1,
+  // so colour alone doesn't show it's a link (WCAG 1.4.1, README)
+  a {
+    color: var(--color-purple-600);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+
+    &:hover {
+      text-decoration-thickness: 2px;
+    }
+  }
+}
+
+.auth__field-group {
+  display: grid;
+  gap: var(--space-100);
+}
