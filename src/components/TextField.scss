@@ -1,0 +1,127 @@
+@use '../styles/tokens';
+
+.text-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); // shrink with the window, whatever the content
+  gap: var(--space-100);
+}
+
+.text-field__label {
+  @include tokens.body-s;
+
+  color: var(--color-grey-900);
+}
+
+.text-field__control {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap; // the error drops below the text when they don't both fit
+  gap: var(--space-200);
+  align-items: center;
+
+  // Figma strokes sit inside the box: 16px padding includes the 1px border
+  padding: calc(var(--space-200) - 1px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background-color: var(--color-white);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+
+  &:hover {
+    border-color: var(--color-purple-600);
+  }
+
+  // The whole control lights up, as in the design's active state
+  &:focus-within {
+    border-color: var(--color-purple-600);
+    box-shadow: var(--shadow-active);
+  }
+}
+
+.text-field__icon {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+}
+
+.text-field__input {
+  @include tokens.body-m;
+
+  flex: 1 1 8rem;
+
+  // A percentage width lets the field shrink below its default ~20 characters,
+  // so it never widens the page on a small screen
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  color: var(--color-grey-900);
+  background: none;
+
+  &::placeholder {
+    color: var(--color-grey-500); // design #333 at 50% (2.8:1), see README
+    opacity: 1;
+  }
+
+  // The box shows focus for the field (see :focus-within above)
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+// Figma: under the field, right-aligned, on mobile; inside it on the right
+// from tablet up (where it wraps under the text only if both don't fit)
+.text-field__error {
+  @include tokens.body-s;
+
+  position: absolute;
+  top: calc(100% + var(--space-100));
+  right: -1px;
+  color: var(--color-error);
+  text-align: right;
+
+  @include tokens.tablet {
+    position: static;
+    flex: none;
+    margin-left: auto;
+  }
+}
+
+.text-field__hint {
+  @include tokens.body-s;
+}
+
+.text-field--invalid {
+  // Room for the error line under the field on mobile (18px text + 8px gap)
+  margin-bottom: calc(0.75rem * 1.5 + var(--space-100));
+
+  @include tokens.tablet {
+    margin-bottom: 0;
+  }
+
+  .text-field__control,
+  .text-field__control:hover {
+    border-color: var(--color-error);
+  }
+
+  .text-field__control:focus-within {
+    box-shadow: none;
+  }
+}
+
+// Profile form: on mobile a small dark label above the field (as in the other
+// forms); in a wide enough editor card a 16px grey label in a 240px column
+.text-field--inline {
+  @include tokens.card-wide {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: var(--space-200);
+    align-items: center;
+
+    .text-field__label {
+      @include tokens.body-m;
+
+      color: var(--color-grey-500);
+    }
+  }
+}
