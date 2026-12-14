@@ -154,6 +154,12 @@ test.describe('fixing mistakes', () => {
 /** dnd-kit's screen reader announcements; waiting on them paces the key presses. */
 const announcement = (page: Page) => page.locator('.links-page__status');
 
+// dnd-kit's KeyboardSensor announces the pick-up, then adds its keydown
+// listener in a setTimeout: one macrotask in the page runs after it, so the
+// next key can't arrive before the listener does (a person is never that fast)
+const keyboardSensorReady = (page: Page) =>
+  page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 0)));
+
 test.describe('reordering', () => {
   // The design's desktop size, so all three cards fit without scrolling the list
   test.use({ viewport: { width: 1440, height: 1024 } });
@@ -171,6 +177,7 @@ test.describe('reordering', () => {
     await page.getByRole('application', { name: 'Reorder link #1' }).focus();
     await page.keyboard.press('Space');
     await expect(announcement(page)).toHaveText('Picked up GitHub link at position 1 of 3.');
+    await keyboardSensorReady(page);
     await page.keyboard.press('ArrowDown');
     await expect(announcement(page)).toHaveText('GitHub link moved to position 2 of 3.');
     await page.keyboard.press('ArrowDown');
