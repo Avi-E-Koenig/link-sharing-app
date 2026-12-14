@@ -1,0 +1,110 @@
+// Design tokens from the Figma variables, as CSS custom properties,
+// plus the Sass-only values (breakpoints, mixins) the components share.
+
+@mixin tokens {
+  --color-grey-950: #1a1a1a;
+  --color-grey-900: #333;
+  --color-grey-500: #737373;
+  --color-grey-200: #d9d9d9;
+  --color-grey-100: #eee;
+  --color-grey-50: #fafafa;
+  --color-white: #fff;
+  --color-purple-600: #633cff;
+  --color-purple-300: #beadff;
+  --color-purple-100: #efebff;
+
+  /* Changed from the design to reach WCAG AA (listed in the README):
+     text 4.5:1 on white, control borders 3:1 */
+  --color-error: #e01515; /* design #ff3939 / #ee3939, 3.6–4.0:1; 4.7:1 on grey 50, where mobile errors sit */
+  --color-border: #8f8f8f; /* design #d9d9d9, 1.4:1; 3.1:1 on grey 50 too (link cards) */
+  --color-button-hover: #7958ff; /* design #beadff, white text 2.0:1 */
+
+  --color-divider: #d9d9d9; /* decorative line, not a control boundary */
+  --color-text: var(--color-grey-500);
+  --color-heading: var(--color-grey-900);
+
+  --space-100: 0.5rem;
+  --space-200: 1rem;
+  --space-300: 1.5rem;
+  --space-500: 2.5rem;
+  --space-600: 3rem;
+  --space-700: 3.5rem;
+
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --shadow-active: 0 0 32px 0 rgb(99 60 255 / 25%);
+  --shadow-menu: 0 0 32px 0 rgb(0 0 0 / 10%);
+
+  --focus-ring: 2px solid var(--color-purple-600);
+}
+
+// Design frames: mobile 375, tablet 768, desktop 1440.
+// em, so the layout follows the user's font size; px floors keep a small
+// browser font (12px) from switching layouts on a narrow window.
+$tablet: 40em;
+$tablet-floor: 640px;
+$desktop: 64em;
+$desktop-floor: 1024px;
+
+@mixin tablet {
+  @media (width >= $tablet) and (width >= $tablet-floor) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (width >= $desktop) and (width >= $desktop-floor) {
+    @content;
+  }
+}
+
+// Desktop with room for the fixed-height editor card (Figma: 1024 tall); shorter
+// windows scroll the whole page instead
+@mixin desktop-tall {
+  @media (width >= $desktop) and (width >= $desktop-floor) and (height >= 40rem) {
+    @content;
+  }
+}
+
+// Inside the editor card: room for the profile's label column (Figma 240px)
+// beside the fields. A container query, as the card is narrower than the
+// window on desktop, where the phone mockup takes a column.
+@mixin card-wide {
+  @container editor-card (width >= 43rem) {
+    @content;
+  }
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// Text presets from the Figma typography page
+@mixin heading-m {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+@mixin heading-s {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+@mixin body-m {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+@mixin body-s {
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
