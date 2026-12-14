@@ -1,0 +1,44 @@
+@use '../styles/tokens';
+
+// Figma: grey 900 pill 40px above the bottom, 16/24 padding, icon 20, gap 8
+.toast-region {
+  position: fixed;
+  z-index: 20;
+  right: var(--space-200);
+  bottom: var(--space-500);
+  left: var(--space-200);
+  display: flex;
+  justify-content: center;
+  pointer-events: none; // nothing to click: never block the Save button under it
+}
+
+.toast {
+  display: flex;
+  gap: var(--space-100);
+  align-items: center;
+  max-width: 30rem;
+  padding: var(--space-200) var(--space-300);
+  border-radius: var(--radius-card);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--color-grey-50);
+  background-color: var(--color-grey-900);
+  box-shadow: var(--shadow-menu);
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: toast-in 0.25s ease-out;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}
+
+.toast__icon {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+}
