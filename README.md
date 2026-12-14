@@ -51,7 +51,7 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [My solution on Frontend Mentor](https://www.frontendmentor.io/challenges/linksharing-app-Fbt7yweGsT)
+- Solution URL: [My Frontend Mentor solutions](https://www.frontendmentor.io/profile/Avi-E-Koenig?tab=solutions)
 - Repository URL: [github.com/Avi-E-Koenig/link-sharing-app](https://github.com/Avi-E-Koenig/link-sharing-app)
 - Live Site URL: [link-sharing-app-lac.vercel.app](https://link-sharing-app-lac.vercel.app/)
 
