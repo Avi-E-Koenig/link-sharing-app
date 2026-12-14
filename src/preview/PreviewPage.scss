@@ -1,0 +1,120 @@
+@use '../styles/tokens';
+
+// Mobile: plain white page. From tablet: a purple band behind the header and
+// a white card (Figma: 357 tall band, bottom radius 32; card 349 wide, 48/56 padding)
+.preview {
+  min-height: 100vh;
+  background-color: var(--color-white);
+
+  @include tokens.tablet {
+    position: relative;
+    isolation: isolate;
+    padding-bottom: var(--space-500);
+    background-color: var(--color-grey-50);
+
+    // The purple band behind the header, rounded at the bottom
+    &::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      inset: 0 0 auto;
+      height: 22.3125rem;
+      border-radius: 0 0 2rem 2rem;
+      background-color: var(--color-purple-600);
+    }
+  }
+}
+
+.preview__header {
+  padding: var(--space-200) var(--space-300);
+
+  @include tokens.tablet {
+    padding: var(--space-300);
+  }
+}
+
+.preview__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-200);
+
+  @include tokens.tablet {
+    justify-content: space-between;
+    padding: var(--space-200) var(--space-200) var(--space-200) var(--space-300);
+    border-radius: var(--radius-card);
+    background-color: var(--color-white);
+  }
+}
+
+.preview__action {
+  flex: 1 1 0;
+  padding-inline: calc(var(--space-300) - 1px);
+
+  @include tokens.tablet {
+    flex: none;
+  }
+}
+
+.preview__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  width: min(100% - 2 * var(--space-200), 14.8125rem);
+  margin: 3.125rem auto 0;
+  text-align: center;
+
+  @include tokens.tablet {
+    width: 21.8125rem;
+    margin-top: 5.5rem;
+    padding: var(--space-600) var(--space-700);
+    border-radius: 1.5rem;
+    background-color: var(--color-white);
+    box-shadow: var(--shadow-menu);
+  }
+}
+
+.preview__avatar {
+  width: 6.5rem;
+  height: 6.5rem;
+  margin-bottom: var(--space-300);
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 4px var(--color-purple-600);
+}
+
+.preview__details {
+  display: grid;
+  gap: var(--space-100);
+  width: 100%;
+}
+
+.preview__name {
+  @include tokens.heading-m;
+
+  overflow-wrap: anywhere;
+  color: var(--color-heading);
+}
+
+.preview__name--hidden {
+  @include tokens.visually-hidden;
+}
+
+.preview__email {
+  overflow-wrap: anywhere;
+}
+
+.preview__empty {
+  margin-top: var(--space-300);
+}
+
+.preview__links {
+  display: grid;
+  gap: 1.25rem;
+  width: 100%;
+  margin-top: var(--space-700);
+  text-align: left;
+
+  @include tokens.tablet {
+    gap: var(--space-300);
+  }
+}
