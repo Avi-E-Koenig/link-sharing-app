@@ -1,0 +1,99 @@
+@use '../styles/tokens';
+
+// Figma: grey 50 panel; mobile stacks title, 193px box and hint; in a wide
+// enough card the title sits in a 240px column and the hint beside the box
+.picture-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); // shrink with the window, whatever the content
+  gap: var(--space-200);
+  padding: 1.25rem;
+  border-radius: var(--radius-card);
+  background-color: var(--color-grey-50);
+
+  @include tokens.tablet {
+    padding: var(--space-300);
+  }
+
+  @include tokens.card-wide {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+.picture-field__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); // shrink with the window, whatever the content
+  gap: var(--space-300);
+
+  @include tokens.card-wide {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+.picture-field__box {
+  position: relative;
+  display: grid;
+  gap: var(--space-100);
+  place-content: center;
+  justify-items: center;
+  width: min(12.0625rem, 100%);
+  aspect-ratio: 1;
+  border-radius: var(--radius-card);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--color-purple-600);
+  background: var(--color-purple-100) center / cover no-repeat;
+  cursor: pointer;
+
+  &:has(.picture-field__input:focus-visible) {
+    outline: var(--focus-ring);
+    outline-offset: 3px;
+  }
+}
+
+// With a picture: a dark veil under white text, as in the design
+.picture-field__box--filled {
+  color: var(--color-white);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+
+    // Design 50%; 60% keeps white text at 4.5:1 even over a white photo (README)
+    background-color: rgb(0 0 0 / 60%);
+  }
+
+  .picture-field__icon,
+  .picture-field__action {
+    position: relative;
+  }
+}
+
+.picture-field__input {
+  @include tokens.visually-hidden;
+}
+
+// The icon file is purple: a mask lets it turn white over a picture
+.picture-field__icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  background-color: currentcolor;
+  mask: url('/images/icon-upload-image.svg') center / contain no-repeat;
+}
+
+.picture-field__hint {
+  @include tokens.body-s;
+
+  max-width: 13rem;
+}
+
+.picture-field__hint--error {
+  color: var(--color-error);
+}
+
+.picture-field__title {
+  color: var(--color-grey-500);
+}
