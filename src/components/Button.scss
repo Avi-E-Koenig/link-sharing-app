@@ -1,0 +1,51 @@
+@use '../styles/tokens';
+
+// Primary (filled) and secondary (outlined) buttons and button-styled links
+.button {
+  display: inline-flex;
+  gap: var(--space-100);
+  align-items: center;
+  justify-content: center;
+
+  // Figma: 16/24 padding with the stroke inside
+  padding: calc(var(--space-200) - 1px) calc(var(--space-300) - 1px);
+  border: 1px solid var(--color-purple-600);
+  border-radius: var(--radius-control);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--color-white);
+  text-decoration: none;
+  background-color: var(--color-purple-600);
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    box-shadow 0.2s;
+
+  &:hover {
+    border-color: var(--color-button-hover);
+    background-color: var(--color-button-hover);
+    box-shadow: var(--shadow-active);
+  }
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    opacity: 0.25;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+}
+
+.button--secondary {
+  color: var(--color-purple-600);
+  background-color: var(--color-white);
+
+  &:hover {
+    border-color: var(--color-purple-600);
+    background-color: var(--color-purple-100);
+    box-shadow: none;
+  }
+}
+
+.button--block {
+  width: 100%;
+}
