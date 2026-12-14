@@ -1,0 +1,62 @@
+@use '../styles/tokens';
+
+.editor {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100vh;
+  background-color: var(--color-grey-50);
+
+  // The page fits the window; only the links list (or profile form) scrolls
+  @include tokens.desktop-tall {
+    height: 100vh;
+    height: 100dvh;
+  }
+}
+
+// Figma: 16 margin on mobile, 24 from tablet; mockup panel 560 wide on desktop
+.editor__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-300);
+  padding: var(--space-200);
+
+  @include tokens.tablet {
+    padding: var(--space-300);
+  }
+
+  @include tokens.desktop {
+    // Figma 560 : 808 at 1440; the mockup (308 + padding) never gets squeezed
+    grid-template-columns: minmax(22.5rem, 560fr) minmax(0, 808fr);
+  }
+
+  @include tokens.desktop-tall {
+    min-height: 0;
+  }
+}
+
+.editor__mockup {
+  display: none;
+
+  @include tokens.desktop {
+    display: grid;
+    place-items: center;
+    padding: var(--space-300);
+    border-radius: var(--radius-card);
+    background-color: var(--color-white);
+  }
+}
+
+.editor__card {
+  container: editor-card / inline-size;
+  border-radius: var(--radius-card);
+  background-color: var(--color-white);
+
+  @include tokens.desktop {
+    grid-column: 2;
+  }
+
+  @include tokens.desktop-tall {
+    overflow: hidden;
+  }
+}
