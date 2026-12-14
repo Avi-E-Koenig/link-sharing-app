@@ -1,0 +1,107 @@
+@use '../styles/tokens';
+
+// Figma: grey 50 card, 16 padding on mobile, 24 from tablet
+.link-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); // shrink with the window, whatever the content
+  gap: var(--space-200);
+  padding: var(--space-200);
+  border-radius: var(--radius-card);
+  background-color: var(--color-grey-50);
+
+  @include tokens.tablet {
+    padding: var(--space-300);
+  }
+}
+
+.link-card--dragging {
+  position: relative;
+  z-index: 1;
+  box-shadow: var(--shadow-active);
+}
+
+.link-card__header {
+  display: flex;
+  gap: var(--space-100);
+  align-items: center;
+}
+
+// 24px target around the 12×6 icon; negative margins keep the design's spacing
+.link-card__handle {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-inline: -0.375rem;
+  border-radius: 4px;
+  cursor: grab;
+  touch-action: none;
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  &:focus-visible {
+    outline: var(--focus-ring);
+  }
+}
+
+.link-card__title {
+  @include tokens.heading-s;
+
+  color: var(--color-grey-500);
+  white-space: nowrap;
+}
+
+.link-card__steps {
+  display: flex;
+  gap: var(--space-100);
+  margin-left: auto;
+
+  // Visually hidden until one of them has keyboard focus
+  &:not(:focus-within) {
+    @include tokens.visually-hidden;
+  }
+}
+
+.link-card__step {
+  @include tokens.body-s;
+
+  padding: 0.125rem var(--space-100);
+  white-space: nowrap;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  color: var(--color-grey-900);
+  background-color: var(--color-white);
+
+  &[aria-disabled='true'] {
+    color: var(--color-grey-500);
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+.link-card__remove {
+  margin-left: auto;
+
+  .link-card__steps:focus-within + & {
+    margin-left: 0;
+  }
+
+  line-height: 1.5;
+  color: var(--color-grey-500);
+
+  &:hover {
+    color: var(--color-purple-600);
+  }
+
+  &:focus-visible {
+    border-radius: 4px;
+    outline: var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
