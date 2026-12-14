@@ -1,0 +1,75 @@
+@use '../styles/tokens';
+
+// Figma: the phone 308×632; its screen content starts 34.5 / 63.5 in and is
+// 237 wide: avatar 96 at the top, name bars at 121, link slots (44 tall,
+// 20 apart) from 214. Content is placed over those drawn placeholders.
+.phone {
+  position: relative;
+  width: 19.25rem;
+  height: 39.5rem;
+  background: url('/images/illustration-phone-mockup.svg') center / contain no-repeat;
+}
+
+.phone__avatar {
+  position: absolute;
+  top: 3.9688rem;
+  left: calc(50% - 3rem);
+  width: 6rem;
+  height: 6rem;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 4px var(--color-purple-600);
+}
+
+// White, so it hides the name and email bars behind it
+.phone__details {
+  position: absolute;
+  top: 11.1875rem;
+  left: 2.1563rem;
+  display: grid;
+  gap: var(--space-100);
+  justify-items: center;
+  width: 14.8125rem;
+  min-height: 2.3125rem;
+  text-align: center;
+  background-color: var(--color-white);
+}
+
+.phone__name,
+.phone__email {
+  overflow: hidden;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.phone__name {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--color-grey-900);
+}
+
+.phone__email {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+// Each link covers one drawn slot
+.phone__links {
+  position: absolute;
+  top: 17.3438rem;
+  left: 2.1563rem;
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+  overflow-y: auto;
+  width: 14.8125rem;
+  max-height: 18.75rem;
+  scrollbar-width: none;
+}
+
+// Past five links the list scrolls: cover the slots so they don't show through
+.phone__links--scroll {
+  background-color: var(--color-white);
+}
