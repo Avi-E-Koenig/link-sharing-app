@@ -1,0 +1,9 @@
+dist
+node_modules
+figma
+package-lock.json
+playwright-report
+test-results
+# Frontend Mentor starter docs, kept as provided
+AGENTS.md
+README-template.md
