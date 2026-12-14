@@ -1,0 +1,65 @@
+@use '../styles/tokens';
+
+// Figma: 24 padding on mobile, 40 from tablet; footer 16/24 → 24/40 under a divider
+.editor-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+
+  @include tokens.desktop-tall {
+    height: 100%;
+  }
+}
+
+.editor-page__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); // shrink with the window, whatever the content
+  flex: 1;
+  grid-template-rows: auto 1fr;
+  gap: var(--space-500);
+  align-content: start;
+  padding: var(--space-300);
+
+  @include tokens.tablet {
+    padding: var(--space-500);
+  }
+
+  @include tokens.desktop-tall {
+    min-height: 0;
+  }
+}
+
+.editor-page__intro {
+  display: grid;
+  gap: var(--space-100);
+}
+
+.editor-page__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--color-heading);
+
+  @include tokens.tablet {
+    font-size: 2rem;
+  }
+}
+
+.editor-page__footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--space-200) var(--space-300);
+  border-top: 1px solid var(--color-divider);
+
+  @include tokens.tablet {
+    padding: var(--space-300) var(--space-500);
+  }
+}
+
+.editor-page__save {
+  width: 100%;
+
+  @include tokens.tablet {
+    width: auto;
+  }
+}
