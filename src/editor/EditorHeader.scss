@@ -1,0 +1,178 @@
+@use '../styles/tokens';
+
+// Mobile: a flat white bar. Tablet up: a white card inside the page margin.
+.editor-header {
+  display: flex;
+  flex-wrap: wrap; // only with a large text size: the row no longer fits
+  gap: var(--space-200);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-200) var(--space-300);
+  background-color: var(--color-white);
+
+  // Narrower than the 375 design: Log out added a button, so tighten to keep
+  // one row down to 320
+  @media (width < 23.4375rem) {
+    gap: var(--space-100);
+    padding-inline: var(--space-200);
+  }
+
+  @include tokens.tablet {
+    margin: var(--space-300) var(--space-300) 0;
+    padding: var(--space-200) var(--space-200) var(--space-200) var(--space-300);
+    border-radius: var(--radius-card);
+  }
+}
+
+.editor-header__logo {
+  width: auto;
+  height: 2rem;
+}
+
+// Figma's mobile logo box is 52 wide (as wide as the Preview button), which
+// places the tabs between them
+.editor-header__brand {
+  min-width: 3.25rem;
+}
+
+.editor-header__tabs {
+  display: flex;
+
+  @include tokens.desktop {
+    gap: var(--space-200);
+  }
+}
+
+.editor-header__tab {
+  display: flex;
+  white-space: nowrap;
+  gap: var(--space-100);
+  align-items: center;
+  padding: var(--space-200) var(--space-300);
+  border-radius: var(--radius-control);
+
+  @media (width < 23.4375rem) {
+    padding-inline: var(--space-200);
+  }
+
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--color-text);
+  text-decoration: none;
+  transition: color 0.2s;
+
+  &:hover,
+  &[aria-current='page'] {
+    color: var(--color-purple-600);
+  }
+
+  &[aria-current='page'] {
+    background-color: var(--color-purple-100);
+  }
+
+  &:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+// The icon files are grey: used as masks so they take the link's colour
+.editor-header__icon {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  background-color: currentcolor;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.editor-header__icon--links {
+  --icon: url('/images/icon-links-header.svg');
+}
+
+.editor-header__icon--log-out {
+  --icon: url('/images/icon-log-out.svg');
+}
+
+.editor-header__icon--profile {
+  --icon: url('/images/icon-profile-details-header.svg');
+}
+
+// Log out beside Preview: a quiet text button (icon-only on mobile)
+.editor-header__actions {
+  display: flex;
+  gap: var(--space-100);
+  align-items: center;
+
+  @include tokens.tablet {
+    gap: var(--space-200);
+  }
+}
+
+.editor-header__log-out {
+  display: flex;
+  gap: var(--space-100);
+  align-items: center;
+  padding: var(--space-100);
+  border-radius: var(--radius-control);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--color-text);
+  transition: color 0.2s;
+
+  // 44px target on mobile, where it's an icon alone
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  justify-content: center;
+
+  &:hover {
+    color: var(--color-purple-600);
+  }
+
+  &:focus-visible {
+    outline: var(--focus-ring);
+  }
+}
+
+// No room beside the tabs on tablet: the label shows from desktop up
+.editor-header__log-out-label {
+  @include tokens.visually-hidden;
+
+  @include tokens.desktop {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+}
+
+// Mobile: icon-only, 52px square
+.editor-header__preview {
+  padding: calc(var(--space-200) - 1px);
+
+  @include tokens.tablet {
+    padding: calc(var(--space-200) - 1px) calc(var(--space-300) - 1px);
+  }
+}
+
+.editor-header__preview-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+
+  @include tokens.tablet {
+    display: none;
+  }
+}
+
+.editor-header__label {
+  @include tokens.visually-hidden;
+
+  @include tokens.tablet {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+}
