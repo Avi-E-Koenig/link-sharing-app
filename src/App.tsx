@@ -6,6 +6,7 @@ import { LoginPage } from './auth/LoginPage.tsx';
 import { EditorProvider } from './editor/EditorContext.tsx';
 import { EditorLayout } from './editor/EditorLayout.tsx';
 import { LinksPage } from './editor/LinksPage.tsx';
+import { ProfilePage } from './editor/ProfilePage.tsx';
 import './components/Button.scss';
 
 /** Signed-out users go to the login screen; signed-in users get their drafts. */
@@ -36,6 +37,7 @@ export default function App() {
         <Route element={<RequireUser />}>
           <Route element={<EditorLayout />}>
             <Route index element={<LinksPage />} />
+            <Route path="/profile" element={<ProfilePage />} />
           </Route>
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />

@@ -1,0 +1,28 @@
+@use '../styles/tokens';
+
+.profile-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); // shrink with the window, whatever the content
+  gap: var(--space-300);
+  align-content: start;
+
+  @include tokens.desktop-tall {
+    overflow-y: auto;
+    min-height: 0;
+  }
+}
+
+// Figma: grey 50 panel, 20 padding (24 from tablet), rows 12 apart (16 from tablet)
+.profile-page__details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); // shrink with the window, whatever the content
+  gap: 0.75rem;
+  padding: 1.25rem;
+  border-radius: var(--radius-card);
+  background-color: var(--color-grey-50);
+
+  @include tokens.tablet {
+    gap: var(--space-200);
+    padding: var(--space-300);
+  }
+}
