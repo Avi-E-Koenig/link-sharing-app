@@ -137,6 +137,27 @@ test.describe('fixing mistakes', () => {
     await expect(page.getByRole('textbox', { name: /first name/i })).toBeFocused();
   });
 
+  test('I want to change a saved link, so that my page points to the right profile', async ({
+    page,
+  }) => {
+    await iCreateAnAccount(page);
+    await iAddALink(page, 'GitHub', 'https://github.com/benwright');
+    await iSave(page);
+
+    const combobox = card(page, 1).getByRole('combobox', { name: 'Platform' });
+    await combobox.click();
+    await page.getByRole('option', { name: 'GitLab', exact: true }).click();
+    await card(page, 1).getByRole('textbox', { name: 'Link' }).fill('https://gitlab.com/benwright');
+    await iSave(page);
+    await page.reload();
+
+    await expect(order(page)).toHaveText(['GitLab']);
+    await page.getByRole('link', { name: 'Preview' }).click();
+    const links = page.getByRole('list', { name: 'Links' }).getByRole('link');
+    await expect(links).toHaveText([/GitLab/]);
+    await expect(links.first()).toHaveAttribute('href', 'https://gitlab.com/benwright');
+  });
+
   test('I want to remove a link I added by mistake, so that it isn’t on my page', async ({
     page,
   }) => {
