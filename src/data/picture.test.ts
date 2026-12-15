@@ -1,21 +1,6 @@
 import { IMAGE_FORMAT, IMAGE_TOO_BIG } from '../domain/validation.ts';
 import { readPicture } from './picture.ts';
-
-/** jsdom can't decode images: a stand-in that "loads" with a given size. */
-function fakeImage(width: number, height: number, fail = false) {
-  vi.stubGlobal(
-    'Image',
-    class {
-      naturalWidth = width;
-      naturalHeight = height;
-      onload: (() => void) | null = null;
-      onerror: (() => void) | null = null;
-      set src(_: string) {
-        queueMicrotask(() => (fail ? this.onerror?.() : this.onload?.()));
-      }
-    },
-  );
-}
+import { fakeImage } from '../test/fakeImage.ts';
 
 const file = (type: string) => new File(['x'], `me.${type.split('/')[1]}`, { type });
 
