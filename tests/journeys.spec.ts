@@ -7,7 +7,8 @@ const PASSWORD = 'password1';
 const PICTURE = 'public/images/favicon-32x32.png';
 
 const heading = (page: Page) => page.getByRole('heading', { level: 1 });
-const card = (page: Page, n: number) => page.getByRole('listitem', { name: `Link #${n}` });
+const card = (page: Page, n: number) =>
+  page.getByRole('listitem', { name: `Link #${n}`, exact: true });
 const save = (page: Page) => page.getByRole('button', { name: 'Save' });
 const toast = (page: Page) => page.getByTestId('toast-region');
 
