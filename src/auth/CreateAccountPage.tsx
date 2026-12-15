@@ -14,8 +14,8 @@ export function CreateAccountPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
-  const [emailTaken, setEmailTaken] = useState<string | null>(null);
-  const { register, check, shown } = useFieldErrors(FIELDS);
+  const [accountError, setAccountError] = useState<string | null>(null);
+  const { register, check, shown, reportLate } = useFieldErrors(FIELDS);
   const ruleId = useId();
 
   const errors = {
@@ -28,7 +28,7 @@ export function CreateAccountPage() {
     event.preventDefault();
     if (!check(errors)) return;
     const result = await createAccount(email, password);
-    if (!result.ok) setEmailTaken(result.error);
+    if (!result.ok) reportLate('email', () => setAccountError(result.error));
   }
 
   return (
@@ -44,9 +44,9 @@ export function CreateAccountPage() {
           value={email}
           onChange={(e) => {
             setEmail(e.target.value);
-            setEmailTaken(null);
+            setAccountError(null);
           }}
-          error={shown(errors.email) ?? emailTaken}
+          error={shown(errors.email) ?? accountError}
         />
         <TextField
           ref={register('password')}
