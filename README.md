@@ -102,18 +102,18 @@ src/
 
 ### How it is tested
 
-There are 152 Vitest tests and 10 Playwright user stories, each run in three browsers. I wrote the tests for each part before its code and watched them fail first. Before the first push I regrouped the commits so that each one holds one module, so the app-level integration tests come together after the pages they cover.
+There are 195 Vitest tests and 11 Playwright user stories, each run in three browsers. I wrote the tests for each part before its code and watched them fail first. Before the first push I regrouped the commits so that each one holds one module, so the app-level integration tests come together after the pages they cover.
 
 | Kind                  | Count   | What they cover                                                                         |
 | --------------------- | ------- | --------------------------------------------------------------------------------------- |
-| Unit tests, logic     | 80      | URL rules per platform, validation, storage, accounts, user data, the picture, reducer  |
+| Unit tests, logic     | 123     | URL rules per platform, validation, storage, accounts, user data, the picture, reducer  |
 | Unit tests, component | 23      | The combobox (keys, type-ahead), the toast's timer, the editor context's saves          |
 | Integration tests     | 49      | The whole app at a URL: auth and guards, the header, links, mockup, profile and preview |
-| End-to-end tests      | 10 (×3) | User stories in Chromium, Firefox and WebKit, including drag and drop and a phone       |
+| End-to-end tests      | 11 (×3) | User stories in Chromium, Firefox and WebKit, including drag and drop and a phone       |
 
 **The end-to-end tests read as user stories**, such as "I want to drag a link to the top, so that my main profile comes first". Keyboard reordering is paced on the screen reader announcements, so the test also checks what is said.
 
-**The tests are tested too.** I broke the code on purpose in 39 places, such as a URL check that accepts any platform, a missing focus move, or a disabled Move button that still moves, and at least one test failed each time.
+**The tests are tested too.** I broke the code on purpose in 44 places, such as a URL check that accepts any platform, a missing focus move, or a disabled Move button that still moves, and at least one test failed each time.
 
 ### Where I changed the design
 
@@ -138,7 +138,7 @@ These are not in the design:
 - **Log out**, a text link beside Preview on desktop and an icon on smaller screens. With accounts in the browser, a reviewer needs a way to switch.
 - **Move up / Move down buttons** on each link card, hidden until they get keyboard focus. A screen reader in browse mode keeps the arrow keys, so the keyboard drag alone didn't work with Orca.
 - **A tint on the active option** in the platform list, so keyboard users can see where they are.
-- **Messages for failures**: a save the browser refuses (storage full, usually because of a big picture), a copy the browser refuses, and an empty preview page that points back to the editor.
+- **Messages for failures**: a save the browser refuses (storage full, usually because of a big picture), an account or sign-in it can't store, a copy the browser refuses, and an empty preview page that points back to the editor.
 
 ### Decisions the brief left open
 
@@ -155,6 +155,8 @@ These are not in the design:
 
 **dnd-kit said "moved to position 1" instead of "Picked up".** Right after pick-up it reports a drag-over for the card's own spot. A move is now announced only when the spot changes. The end-to-end test caught it, because it waits for each announcement.
 
+**A refused login was silent.** The error arrives after an `await`, while focus is still on the Login button, so a screen reader never reached the message under the field. Frontend Mentor's report pointed this out. Now the error is rendered first and its field then gets focus, so it is read the same way as the errors found on submit.
+
 **The profile form overflowed a 1024px window.** The 560px mockup column left the card about 390px, too narrow for the 240px label column. The columns now keep the design's 560:808 ratio, and the label column follows the card's own width through a container query.
 
 ### What I learned
@@ -169,7 +171,7 @@ These are not in the design:
 - Everything with the keyboard alone, in Chromium, Firefox and WebKit (also end-to-end tests).
 - Widths from 320px to 1440px with a browser font of 12px and 16px, and 640px to 1440px at 32px: no overflow.
 - axe-core (WCAG 2.2 A/AA): no violations in 15 states at 375px and 1440px, on the live site too.
-- A scripted run with the Orca screen reader through sign-up, links, reordering, profile and preview: 68 checks, three runs.
+- A scripted run with the Orca screen reader through a refused login, sign-up, links, reordering, profile and preview: 77 checks, three runs.
 
 ### Continued development
 
