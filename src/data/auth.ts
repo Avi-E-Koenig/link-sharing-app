@@ -50,9 +50,14 @@ export async function createAccount(email: string, password: string): Promise<Au
   if (key in accounts) return { ok: false, error: ACCOUNT_EXISTS };
 
   const salt = crypto.randomUUID();
-  accounts[key] = { salt, hash: await hashPassword(salt, password) };
+  const withNew = { ...accounts, [key]: { salt, hash: await hashPassword(salt, password) } };
   // Sign in only once the account is stored, or it would vanish on reload
-  if (!writeJson(ACCOUNTS_KEY, accounts) || !startSession(key)) return couldNotSave;
+  if (!writeJson(ACCOUNTS_KEY, withNew)) return couldNotSave;
+  if (!startSession(key)) {
+    // Undo the account, or a retry would say it already exists
+    writeJson(ACCOUNTS_KEY, accounts);
+    return couldNotSave;
+  }
   return { ok: true };
 }
 
