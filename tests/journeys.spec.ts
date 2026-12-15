@@ -68,9 +68,16 @@ test.describe('building my page', () => {
     await iFillInMyProfile(page);
     await expect(page.getByTestId('phone-mockup')).toContainText('Ben Wright');
     await iSave(page);
+    // The picture is stored with the profile, so it survives a reload
+    await page.reload();
+    await expect(page.getByText('Change Image')).toBeVisible();
 
     await page.getByRole('link', { name: 'Preview' }).click();
     await expect(heading(page)).toHaveText('Ben Wright');
+    const avatar = page.locator('.preview__avatar');
+    await expect(avatar).toHaveAttribute('src', /^data:image\//);
+    // Decoded, not a broken image
+    expect(await avatar.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
     await expect(page.getByText('ben@example.com')).toBeVisible();
     const links = page.getByRole('list', { name: 'Links' }).getByRole('link');
     await expect(links).toHaveText([/GitHub/, /YouTube/]);
