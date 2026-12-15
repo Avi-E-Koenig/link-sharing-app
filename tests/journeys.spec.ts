@@ -2,6 +2,7 @@
 // each story reads "as a user, I want …, so that …", one helper per step.
 // Every test starts in a fresh browser context, so localStorage is empty.
 import { expect, test, type Page } from '@playwright/test';
+import { PLATFORMS } from '../src/domain/platforms.ts';
 
 const PASSWORD = 'password1';
 const PICTURE = 'public/images/favicon-32x32.png';
@@ -123,6 +124,29 @@ test.describe('fixing mistakes', () => {
     await url(1).fill('https://github.com/benwright');
     await url(2).fill('https://www.youtube.com/@benwright');
     await iSave(page);
+  });
+
+  test('I want each platform to accept only its own profile URLs, so that no link leads elsewhere', async ({
+    page,
+  }) => {
+    await iCreateAnAccount(page);
+    // Every platform gets the next platform's real profile URL: all must be refused
+    for (const [i, platform] of PLATFORMS.entries()) {
+      await iAddALink(page, platform.name, PLATFORMS[(i + 1) % PLATFORMS.length].example);
+    }
+    await save(page).click();
+    const url = (n: number) => card(page, n).getByRole('textbox', { name: 'Link' });
+    for (const n of PLATFORMS.keys()) {
+      await expect(card(page, n + 1)).toContainText('Please check the URL');
+    }
+    await expect(url(1)).toBeFocused();
+
+    for (const [i, platform] of PLATFORMS.entries()) await url(i + 1).fill(platform.example);
+    await iSave(page);
+    await page.getByRole('link', { name: 'Preview' }).click();
+    await expect(page.getByRole('list', { name: 'Links' }).getByRole('link')).toHaveText(
+      PLATFORMS.map((p) => new RegExp(p.name)),
+    );
   });
 
   test('I want to be told my names are missing, so that my profile isn’t blank', async ({
