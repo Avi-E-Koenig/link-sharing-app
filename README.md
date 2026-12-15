@@ -103,14 +103,14 @@ src/
 
 ### How it is tested
 
-There are 195 Vitest tests and 11 Playwright user stories, each run in three browsers. I wrote the tests for each part before its code and watched them fail first. Before the first push I regrouped the commits so that each one holds one module, so the app-level integration tests come together after the pages they cover.
+There are 195 Vitest tests and 12 Playwright user stories, each run in three browsers. I wrote the tests for each part before its code and watched them fail first. Before the first push I regrouped the commits so that each one holds one module, so the app-level integration tests come together after the pages they cover.
 
 | Kind                  | Count   | What they cover                                                                         |
 | --------------------- | ------- | --------------------------------------------------------------------------------------- |
 | Unit tests, logic     | 123     | URL rules per platform, validation, storage, accounts, user data, the picture, reducer  |
 | Unit tests, component | 23      | The combobox (keys, type-ahead), the toast's timer, the editor context's saves          |
 | Integration tests     | 49      | The whole app at a URL: auth and guards, the header, links, mockup, profile and preview |
-| End-to-end tests      | 11 (×3) | User stories in Chromium, Firefox and WebKit, including drag and drop and a phone       |
+| End-to-end tests      | 12 (×3) | User stories in Chromium, Firefox and WebKit, including drag and drop and a phone       |
 
 **The end-to-end tests read as user stories**, such as "I want to drag a link to the top, so that my main profile comes first". Keyboard reordering is paced on the screen reader announcements, so the test also checks what is said.
 
