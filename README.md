@@ -20,6 +20,7 @@ This is a solution to the [Link-sharing app challenge on Frontend Mentor](https:
   - [What I learned](#what-i-learned)
   - [Checks](#checks)
   - [Continued development](#continued-development)
+  - [Useful resources](#useful-resources)
   - [AI Collaboration](#ai-collaboration)
 - [Author](#author)
 
@@ -177,6 +178,14 @@ These are not in the design:
 
 - A real backend: accounts, a public share URL, and the picture stored as a file.
 - Undo for a removed link.
+
+### Useful resources
+
+- [dnd-kit: sortable](https://docs.dndkit.com/presets/sortable) and [its accessibility guide](https://docs.dndkit.com/guides/accessibility): the keyboard sensor and the screen reader announcements this app builds on.
+- [WAI-ARIA APG: select-only combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-select-only/): the model for the platform list's keys and type-ahead.
+- [Testing Library: guiding principles](https://testing-library.com/docs/guiding-principles): why the tests query by role and label.
+- [Playwright: best practices](https://playwright.dev/docs/best-practices): user-facing locators and web-first assertions in the user stories.
+- [Understanding WCAG 2.2: 1.4.11 Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html): the 3:1 rule behind the darker field borders.
 
 ### AI Collaboration
 
