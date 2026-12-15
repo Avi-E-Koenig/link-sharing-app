@@ -50,6 +50,9 @@ describe('Login', () => {
     await user.click(screen.getByRole('button', { name: 'Login' }));
 
     expect(await screen.findByText('Please check again')).toBeInTheDocument();
+    // Focus moves to the field so a screen reader reads the late error
+    expect(field(/^password/i)).toHaveFocus();
+    expect(field(/^password/i)).toHaveAccessibleDescription('Please check again');
     expect(currentUser()).toBeNull();
   });
 
@@ -102,6 +105,8 @@ describe('Create account', () => {
     logOut();
     await fill('ben@example.com', 'password1', 'password1');
     expect(await screen.findByText('Account already exists')).toBeInTheDocument();
+    expect(field(/email address/i)).toHaveFocus();
+    expect(field(/email address/i)).toHaveAccessibleDescription('Account already exists');
   });
 
   it('creates the account and opens the editor', async () => {
