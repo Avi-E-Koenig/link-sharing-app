@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import type { FieldError } from '../domain/validation.ts';
 
 /**
@@ -23,5 +24,14 @@ export function useFieldErrors<K extends string>(fields: readonly K[]) {
 
   const shown = (error: FieldError) => (submitted ? error : null);
 
-  return { register, check, shown };
+  /**
+   * Shows an error that arrives after an await (e.g. a refused login): render
+   * it now, then focus its field so a screen reader reads the description.
+   */
+  const reportLate = (name: K, show: () => void) => {
+    flushSync(show);
+    refs.current.get(name)?.focus();
+  };
+
+  return { register, check, shown, reportLate };
 }
