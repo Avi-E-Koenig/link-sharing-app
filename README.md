@@ -51,7 +51,7 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [My Frontend Mentor solutions](https://www.frontendmentor.io/profile/Avi-E-Koenig?tab=solutions)
+- Solution URL: [Frontend Mentor solution](https://www.frontendmentor.io/solutions/devlinks-in-react-test-first-with-vitest-playwright-and-dnd-kit-oQ5XQ6iUZD)
 - Repository URL: [github.com/Avi-E-Koenig/link-sharing-app](https://github.com/Avi-E-Koenig/link-sharing-app)
 - Live Site URL: [link-sharing-app-lac.vercel.app](https://link-sharing-app-lac.vercel.app/)
 
