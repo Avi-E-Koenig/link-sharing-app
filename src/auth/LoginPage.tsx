@@ -14,7 +14,7 @@ export function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loginError, setLoginError] = useState<string | null>(null);
-  const { register, check, shown } = useFieldErrors(FIELDS);
+  const { register, check, shown, reportLate } = useFieldErrors(FIELDS);
 
   const errors = { email: validateRequired(email), password: validateRequired(password) };
 
@@ -23,7 +23,7 @@ export function LoginPage() {
     setLoginError(null);
     if (!check(errors)) return;
     const result = await logIn(email, password);
-    if (!result.ok) setLoginError(result.error);
+    if (!result.ok) reportLate('password', () => setLoginError(result.error));
   }
 
   return (
