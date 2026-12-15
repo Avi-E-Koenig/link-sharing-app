@@ -1,4 +1,4 @@
-import { createAccount, currentUser, logIn, logOut } from './auth.ts';
+import { COULD_NOT_SAVE_ACCOUNT, createAccount, currentUser, logIn, logOut } from './auth.ts';
 
 beforeEach(() => {
   localStorage.clear();
@@ -55,6 +55,38 @@ describe('logOut', () => {
   it('ends the session', async () => {
     await createAccount('ben@example.com', 'password1');
     logOut();
+    expect(currentUser()).toBeNull();
+  });
+});
+
+describe('a browser that refuses to store', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  function refuseStorage() {
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('full', 'QuotaExceededError');
+    });
+  }
+
+  it('does not sign in an account it could not save', async () => {
+    refuseStorage();
+    expect(await createAccount('ben@example.com', 'password1')).toEqual({
+      ok: false,
+      error: COULD_NOT_SAVE_ACCOUNT,
+    });
+    expect(currentUser()).toBeNull();
+  });
+
+  it('reports a session it could not start', async () => {
+    await createAccount('ben@example.com', 'password1');
+    logOut();
+    refuseStorage();
+    expect(await logIn('ben@example.com', 'password1')).toEqual({
+      ok: false,
+      error: COULD_NOT_SAVE_ACCOUNT,
+    });
     expect(currentUser()).toBeNull();
   });
 });

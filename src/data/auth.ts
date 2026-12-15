@@ -13,6 +13,7 @@ export type AuthResult = { ok: true } | { ok: false; error: string };
 const ACCOUNTS_KEY = 'devlinks:accounts';
 const SESSION_KEY = 'devlinks:session';
 export const ACCOUNT_EXISTS = 'Account already exists';
+export const COULD_NOT_SAVE_ACCOUNT = 'Couldn’t save: browser storage is off or full';
 
 function isAccounts(value: unknown): value is Accounts {
   return (
@@ -31,9 +32,17 @@ async function hashPassword(salt: string, password: string): Promise<string> {
   return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-function startSession(email: string) {
-  localStorage.setItem(SESSION_KEY, email);
+/** False when the browser refuses to store the session. */
+function startSession(email: string): boolean {
+  try {
+    localStorage.setItem(SESSION_KEY, email);
+    return true;
+  } catch {
+    return false;
+  }
 }
+
+const couldNotSave: AuthResult = { ok: false, error: COULD_NOT_SAVE_ACCOUNT };
 
 export async function createAccount(email: string, password: string): Promise<AuthResult> {
   const key = normalise(email);
@@ -42,8 +51,8 @@ export async function createAccount(email: string, password: string): Promise<Au
 
   const salt = crypto.randomUUID();
   accounts[key] = { salt, hash: await hashPassword(salt, password) };
-  writeJson(ACCOUNTS_KEY, accounts);
-  startSession(key);
+  // Sign in only once the account is stored, or it would vanish on reload
+  if (!writeJson(ACCOUNTS_KEY, accounts) || !startSession(key)) return couldNotSave;
   return { ok: true };
 }
 
@@ -54,8 +63,7 @@ export async function logIn(email: string, password: string): Promise<AuthResult
   if (!account || (await hashPassword(account.salt, password)) !== account.hash) {
     return { ok: false, error: CHECK_AGAIN };
   }
-  startSession(key);
-  return { ok: true };
+  return startSession(key) ? { ok: true } : couldNotSave;
 }
 
 export function logOut() {
