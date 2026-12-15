@@ -21,10 +21,23 @@ describe('PLATFORMS', () => {
     expect(new Set(PLATFORMS.map((p) => p.id)).size).toBe(PLATFORMS.length);
   });
 
-  it('gives every platform an example URL that passes its own check', () => {
-    for (const platform of PLATFORMS) {
-      expect(isValidPlatformUrl(platform.id, platform.example), platform.name).toBe(true);
-    }
+  it.each(PLATFORMS)('accepts the $name example URL', (platform) => {
+    expect(isValidPlatformUrl(platform.id, platform.example)).toBe(true);
+  });
+
+  // Each platform against the next one's example: a real profile on the wrong site
+  const pairs = PLATFORMS.map((p, i) => {
+    const other = PLATFORMS[(i + 1) % PLATFORMS.length];
+    return [p.name, other.name, p.id, other.example] as const;
+  });
+  it.each(pairs)('rejects for %s a profile from %s', (_name, _other, id, url) => {
+    expect(isValidPlatformUrl(id, url)).toBe(false);
+  });
+
+  it.each(PLATFORMS)('rejects the $name example on a look-alike host', (platform) => {
+    const url = new URL(platform.example);
+    url.hostname = `${url.hostname}.evil.io`;
+    expect(isValidPlatformUrl(platform.id, url.href)).toBe(false);
   });
 
   it('finds a platform by id', () => {
