@@ -74,14 +74,16 @@ test.describe('building my page', () => {
     await expect(links).toHaveText([/GitHub/, /YouTube/]);
     await expect(links.first()).toHaveAttribute('href', 'https://github.com/benwright');
 
-    if (browserName === 'chromium') {
-      await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-    }
+    // Each engine names its clipboard permissions differently; Firefox needs none
+    const clipboardPermissions = {
+      chromium: ['clipboard-read', 'clipboard-write'],
+      webkit: ['clipboard-read'],
+      firefox: [],
+    };
+    await context.grantPermissions(clipboardPermissions[browserName]);
     await page.getByRole('button', { name: 'Share Link' }).click();
-    await expect(toast(page)).toContainText(/copied to your clipboard|couldn’t copy/);
-    if (browserName === 'chromium') {
-      expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/\/preview$/);
-    }
+    await expect(toast(page)).toContainText('copied to your clipboard');
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/\/preview$/);
 
     await page.getByRole('link', { name: 'Back to Editor' }).click();
     await expect(heading(page)).toHaveText('Customize your links');
