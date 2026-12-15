@@ -79,6 +79,16 @@ describe('a browser that refuses to store', () => {
     expect(currentUser()).toBeNull();
   });
 
+  it('does not sign in when only the account could not be stored', async () => {
+    const setItem = Storage.prototype.setItem;
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(function (this: Storage, key, value) {
+      if (key === 'devlinks:accounts') throw new DOMException('full', 'QuotaExceededError');
+      setItem.call(this, key, value);
+    });
+    expect(await createAccount('ben@example.com', 'password1')).toMatchObject({ ok: false });
+    expect(currentUser()).toBeNull();
+  });
+
   it('keeps no account when the session could not start, so a retry works', async () => {
     const setItem = Storage.prototype.setItem;
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(function (this: Storage, key, value) {
