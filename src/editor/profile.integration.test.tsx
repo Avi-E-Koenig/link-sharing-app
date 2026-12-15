@@ -2,23 +2,9 @@ import { screen, within } from '@testing-library/react';
 import { createAccount } from '../data/auth.ts';
 import { EMPTY_PROFILE, loadUserData, saveUserData } from '../data/userData.ts';
 import { renderApp } from '../test/renderApp.tsx';
+import { fakeImage } from '../test/fakeImage.ts';
 
 const USER = 'ben@example.com';
-
-/** jsdom can't decode images: a stand-in that "loads" with a given size. */
-function fakeImage(width: number, height: number) {
-  vi.stubGlobal(
-    'Image',
-    class {
-      naturalWidth = width;
-      naturalHeight = height;
-      onload: (() => void) | null = null;
-      set src(_: string) {
-        queueMicrotask(() => this.onload?.());
-      }
-    },
-  );
-}
 
 beforeEach(async () => {
   localStorage.clear();
