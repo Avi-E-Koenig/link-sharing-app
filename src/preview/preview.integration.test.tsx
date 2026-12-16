@@ -41,18 +41,48 @@ it('shows the saved profile and links, opening each in a new tab', () => {
   expect(links[0]).toHaveAttribute('target', '_blank');
 });
 
-it('shows what was saved, not the unsaved draft', async () => {
+it('shows the unsaved draft, as the phone mockup did, and holds Share until it is saved', async () => {
   saveUserData(USER, data);
   const { user } = renderApp('/profile');
   await user.clear(screen.getByRole('textbox', { name: /first name/i }));
   await user.type(screen.getByRole('textbox', { name: /first name/i }), 'Benjamin');
   await user.click(screen.getByRole('link', { name: 'Preview' }));
 
-  expect(screen.getByRole('heading', { level: 1, name: 'Ben Wright' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { level: 1, name: 'Benjamin Wright' })).toBeInTheDocument();
+  const share = screen.getByRole('button', { name: 'Share Link' });
+  expect(share).toHaveAttribute('aria-disabled', 'true');
+  expect(share).toHaveAccessibleDescription(
+    'You have unsaved changes. Save them in the editor to share them.',
+  );
+  const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue();
+  await user.click(share);
+  expect(writeText).not.toHaveBeenCalled();
 
   await user.click(screen.getByRole('link', { name: 'Back to Editor' }));
   await user.click(screen.getByRole('link', { name: 'Profile Details' }));
   expect(screen.getByRole('textbox', { name: /first name/i })).toHaveValue('Benjamin');
+});
+
+it('shows unsaved link changes too', async () => {
+  saveUserData(USER, data);
+  const { user } = renderApp('/');
+  await user.click(screen.getByRole('button', { name: 'Remove link #2' }));
+  await user.click(screen.getByRole('link', { name: 'Preview' }));
+
+  const links = within(screen.getByRole('list', { name: 'Links' })).getAllByRole('link');
+  expect(links.map((l) => l.textContent)).toEqual(['GitHub (opens in a new tab)']);
+  expect(screen.getByText(/you have unsaved changes/i)).toBeInTheDocument();
+});
+
+it('says nothing about saving once everything is saved', () => {
+  saveUserData(USER, data);
+  renderApp('/preview');
+
+  expect(screen.queryByText(/unsaved changes/i)).not.toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Share Link' })).not.toHaveAttribute(
+    'aria-disabled',
+    'true',
+  );
 });
 
 it('leaves out the parts that are missing', () => {
