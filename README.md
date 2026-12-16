@@ -103,18 +103,18 @@ src/
 
 ### How it is tested
 
-There are 197 Vitest tests and 12 Playwright user stories, each run in three browsers. I wrote the tests for each part before its code and watched them fail first. Before the first push I regrouped the commits so that each one holds one module, so the app-level integration tests come together after the pages they cover.
+There are 199 Vitest tests and 13 Playwright user stories, each run in three browsers. I wrote the tests for each part before its code and watched them fail first. Before the first push I regrouped the commits so that each one holds one module, so the app-level integration tests come together after the pages they cover.
 
 | Kind                  | Count   | What they cover                                                                         |
 | --------------------- | ------- | --------------------------------------------------------------------------------------- |
 | Unit tests, logic     | 125     | URL rules per platform, validation, storage, accounts, user data, the picture, reducer  |
 | Unit tests, component | 23      | The combobox (keys, type-ahead), the toast's timer, the editor context's saves          |
-| Integration tests     | 49      | The whole app at a URL: auth and guards, the header, links, mockup, profile and preview |
-| End-to-end tests      | 12 (×3) | User stories in Chromium, Firefox and WebKit, including drag and drop and a phone       |
+| Integration tests     | 51      | The whole app at a URL: auth and guards, the header, links, mockup, profile and preview |
+| End-to-end tests      | 13 (×3) | User stories in Chromium, Firefox and WebKit, including drag and drop and a phone       |
 
 **The end-to-end tests read as user stories**, such as "I want to drag a link to the top, so that my main profile comes first". Keyboard reordering is paced on the screen reader announcements, so the test also checks what is said.
 
-**The tests are tested too.** I broke the code on purpose in 46 places, such as a URL check that accepts any platform, a missing focus move, or a disabled Move button that still moves, and at least one test failed each time.
+**The tests are tested too.** I broke the code on purpose in 49 places, such as a URL check that accepts any platform, a missing focus move, or a disabled Move button that still moves, and at least one test failed each time.
 
 ### Where I changed the design
 
@@ -137,7 +137,7 @@ The design's mobile frames put a field's error under the field; from tablet up i
 These are not in the design:
 
 - **Log out**, a text link beside Preview on desktop and an icon on smaller screens. With accounts in the browser, a reviewer needs a way to switch.
-- **Move up / Move down buttons** on each link card, hidden until they get keyboard focus. A screen reader in browse mode keeps the arrow keys, so the keyboard drag alone didn't work with Orca.
+- **Up / Down buttons** on each link card, always shown. They are the single-pointer way to reorder for people who can't drag (WCAG 2.5.7), and a screen reader in browse mode keeps the arrow keys, so the keyboard drag alone didn't work with Orca. At first I showed them only on keyboard focus, which left mouse and touch users who can't drag with no way to reorder. A community review caught it.
 - **A tint on the active option** in the platform list, so keyboard users can see where they are.
 - **Messages for failures**: a save the browser refuses (storage full, usually because of a big picture), an account or sign-in it can't store, a copy the browser refuses, and an empty preview page that points back to the editor.
 
@@ -146,7 +146,7 @@ These are not in the design:
 - **Accounts are mocks.** Passwords are stored as salted SHA-256 hashes in `localStorage`, but this is not real security: anyone with the browser can read the data. The bonus asks for a full-stack app; this one is front-end only.
 - **Share Link copies the `/preview` URL.** With no backend, it opens your page only in the same browser. A real share link needs a server.
 - **Save is off until something changes**, and an emptied list can still be saved. Each tab saves its own part.
-- **The preview shows what's saved**, not the drafts, so it matches what a visitor would see.
+- **The preview shows the drafts**, as the phone mockup does. While they differ from what's saved, a note says so and Share Link stays off until you save, so only saved data gets shared. (It first showed only saved data, so it disagreed with the mockup. A community review caught that too.)
 - **The picture is stored at 256px.** The brief allows up to 1024×1024, but the app never shows it larger than 104px and `localStorage` holds about 5 MB.
 - **A link URL must match its platform**: http(s), the platform's own host (with or without `www.`) and a profile path. `github.com.evil.io` is refused.
 
