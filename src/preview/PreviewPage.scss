@@ -55,6 +55,19 @@
   }
 }
 
+.preview__unsaved {
+  @include tokens.body-m;
+
+  margin-top: var(--space-200);
+  text-align: center;
+  color: var(--color-grey-500);
+
+  // From tablet it sits on the purple band
+  @include tokens.tablet {
+    color: var(--color-white);
+  }
+}
+
 .preview__card {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

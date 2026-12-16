@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { Link } from 'react-router';
 import { PlatformLink } from '../components/PlatformLink.tsx';
 import { usePageHeading } from '../components/usePageHeading.ts';
@@ -5,17 +6,24 @@ import { useEditor } from '../editor/useEditor.ts';
 import './PreviewPage.scss';
 
 /**
- * What a visitor would see: the SAVED profile and links (drafts stay in the
- * editor). Front-end only, so the shared URL works in this browser alone.
+ * What a visitor would see, drawn from the drafts so it matches the phone
+ * mockup. Only saved data gets shared: while the drafts differ from what's
+ * stored, a note says so and Share Link stays off. Front-end only, so the
+ * shared URL works in this browser alone.
  */
 export function PreviewPage() {
-  const { saved, showToast } = useEditor();
-  const { profile, links } = saved;
+  const { links, profile, saved, showToast } = useEditor();
+  // Same comparison as the editor's Save buttons
+  const unsaved =
+    JSON.stringify(links) !== JSON.stringify(saved.links) ||
+    JSON.stringify(profile) !== JSON.stringify(saved.profile);
+  const unsavedId = useId();
   const name = `${profile.firstName} ${profile.lastName}`.trim();
   const heading = usePageHeading('Preview');
   const empty = !name && !profile.email && !profile.picture && links.length === 0;
 
   async function share() {
+    if (unsaved) return;
     try {
       await navigator.clipboard.writeText(new URL('/preview', window.location.origin).href);
       showToast('copied');
@@ -31,10 +39,23 @@ export function PreviewPage() {
           <Link className="button button--secondary preview__action" to="/">
             Back to Editor
           </Link>
-          <button className="button preview__action" type="button" onClick={share}>
+          {/* aria-disabled, not disabled: it stays focusable, so the note
+              that says why is read out with it */}
+          <button
+            className="button preview__action"
+            type="button"
+            aria-disabled={unsaved}
+            aria-describedby={unsaved ? unsavedId : undefined}
+            onClick={share}
+          >
             Share Link
           </button>
         </nav>
+        {unsaved && (
+          <p className="preview__unsaved" id={unsavedId}>
+            You have unsaved changes. Save them in the editor to share them.
+          </p>
+        )}
       </header>
       <main className="preview__card">
         {profile.picture && (
