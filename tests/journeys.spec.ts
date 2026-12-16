@@ -247,6 +247,21 @@ test.describe('reordering', () => {
     await expect(order(page)).toHaveText(['YouTube', 'LinkedIn', 'GitHub']);
   });
 
+  test('I want to move a link with a click, so that I can reorder without dragging', async ({
+    page,
+  }) => {
+    // WCAG 2.5.7: a single-pointer way to do what the drag does, visible
+    // without keyboard focus first
+    const down = page.getByRole('button', { name: 'Move link #1 down' });
+    const box = await down.boundingBox();
+    expect(box?.width).toBeGreaterThanOrEqual(24);
+    expect(box?.height).toBeGreaterThanOrEqual(24);
+    await down.click();
+    await page.getByRole('button', { name: 'Move link #2 down' }).click();
+
+    await expect(order(page)).toHaveText(['YouTube', 'LinkedIn', 'GitHub']);
+  });
+
   test('I want to drag a link to the top, so that my main profile comes first', async ({
     page,
   }) => {

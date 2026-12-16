@@ -60,8 +60,9 @@ export const LinkCard = forwardRef<HTMLInputElement, Props>(function LinkCard(
         <h2 className="link-card__title" id={headingId}>
           Link #{number}
         </h2>
-        {/* Hidden until focused: screen readers in browse mode keep the arrow
-            keys, so the keyboard drag alone doesn't work for them */}
+        {/* Always shown: the single-pointer alternative to dragging (WCAG
+            2.5.7), and screen readers in browse mode keep the arrow keys, so
+            the keyboard drag alone doesn't work for them */}
         <span className="link-card__steps">
           {([-1, 1] as const).map((step) => {
             const off = step === -1 ? number === 1 : number === total;

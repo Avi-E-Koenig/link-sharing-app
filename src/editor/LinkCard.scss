@@ -57,11 +57,6 @@
   display: flex;
   gap: var(--space-100);
   margin-left: auto;
-
-  // Visually hidden until one of them has keyboard focus
-  &:not(:focus-within) {
-    @include tokens.visually-hidden;
-  }
 }
 
 .link-card__step {
@@ -86,12 +81,6 @@
 }
 
 .link-card__remove {
-  margin-left: auto;
-
-  .link-card__steps:focus-within + & {
-    margin-left: 0;
-  }
-
   line-height: 1.5;
   color: var(--color-grey-500);
 
